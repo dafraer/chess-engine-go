@@ -7,6 +7,8 @@ import (
 
 const boardSize int = 64
 const rowSize int = 8
+const white = false
+const black = true
 
 type Board struct {
 	b    [boardSize]int8
@@ -14,18 +16,13 @@ type Board struct {
 }
 
 func New(fen string) *Board {
-	var b [boardSize]int8
 	if fen == "" {
-		b = [boardSize]int8{5, 4, 3, 2, 1, 3, 4, 5,
-			6, 6, 6, 6, 6, 6, 6, 6,
-			0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0,
-			-6, -6, -6, -6, -6, -6, -6, -6,
-			-5, -4, -3, -2, -1, -3, -4, -5}
+		return &Board{
+			b:    startingPosition,
+			side: white,
+		}
 	}
-	return &Board{b: b}
+	return &Board{}
 }
 
 func (b *Board) String() string {
