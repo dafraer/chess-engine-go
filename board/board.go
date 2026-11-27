@@ -1,14 +1,34 @@
 package board
 
+import (
+	"fmt"
+	"strings"
+)
+
+const boardSize int = 64
+const rowSize int = 8
+
 type Board struct {
-	b    [64]int8
+	b    [boardSize]int8
 	side bool
 }
 
 func New() *Board {
-	return &Board{}
+	var b [boardSize]int8
+	b[28] = 1
+	return &Board{b: b}
 }
 
 func (b *Board) String() string {
-	return "im a board"
+	res := strings.Builder{}
+	for i := boardSize - rowSize; i >= 0; i -= 8 {
+		res.WriteByte(byte('0' + i/8 + 1))
+		res.WriteRune(' ')
+		for j := 0; j < rowSize; j++ {
+			res.WriteString(fmt.Sprintf("%s ", getPieceSymbols()[b.b[i+j]]))
+		}
+		res.WriteString("\n")
+	}
+	res.WriteString("  a b c d e f g h")
+	return res.String()
 }
