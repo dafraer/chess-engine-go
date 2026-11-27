@@ -7,6 +7,6 @@ import (
 )
 
 func main() {
-	b := board.New()
+	b := board.New("")
 	fmt.Println(b)
 }

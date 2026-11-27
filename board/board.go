@@ -13,9 +13,18 @@ type Board struct {
 	side bool
 }
 
-func New() *Board {
+func New(fen string) *Board {
 	var b [boardSize]int8
-	b[28] = 1
+	if fen == "" {
+		b = [boardSize]int8{5, 4, 3, 2, 1, 3, 4, 5,
+			6, 6, 6, 6, 6, 6, 6, 6,
+			0, 0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0, 0, 0, 0, 0,
+			-6, -6, -6, -6, -6, -6, -6, -6,
+			-5, -4, -3, -2, -1, -3, -4, -5}
+	}
 	return &Board{b: b}
 }
 
