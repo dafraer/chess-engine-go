@@ -30,7 +30,7 @@ func (b *Board) String() string {
 	for i := boardSize - rowSize; i >= 0; i -= 8 {
 		res.WriteByte(byte('0' + i/8 + 1))
 		res.WriteRune(' ')
-		for j := 0; j < rowSize; j++ {
+		for j := range rowSize {
 			res.WriteString(fmt.Sprintf("%s ", getPieceSymbols()[b.b[i+j]]))
 		}
 		res.WriteString("\n")
